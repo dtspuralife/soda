@@ -1,0 +1,53 @@
+export type MenuItem = {
+  id: string
+  name: string
+  price: number
+  category: string
+  description?: string
+  image?: string
+  popular?: boolean
+}
+
+export type Category = {
+  id: string
+  name: string
+  icon: string
+}
+
+export const categories: Category[] = [
+  { id: 'combos', name: 'Combos', icon: '🔥' },
+  { id: 'tipicos', name: 'Platos Típicos', icon: '🍛' },
+  { id: 'especialidades', name: 'Especialidades', icon: '⭐' },
+  { id: 'rapidos', name: 'Rápidos', icon: '🍔' },
+  { id: 'antojitos', name: 'Antojitos', icon: '🥟' },
+  { id: 'bebidas', name: 'Bebidas', icon: '🥤' },
+]
+
+export const menuItems: MenuItem[] = [
+  // Combos - Special offers
+  { id: 'c1', name: 'Combo Casado + Bebida', price: 5200, category: 'combos', description: 'Casado con pollo o carne a elegir, acompañado de batido natural o gaseosa. ¡Ahorra ₡800!', image: '/images/casado-pollo.jpg', popular: true },
+  { id: 'c2', name: 'Combo Chifrijo + Bebida', price: 4500, category: 'combos', description: 'Nuestro famoso chifrijo con una bebida fría a elegir. Perfecto para compartir.', image: '/images/chifrijo.jpg', popular: true },
+  { id: 'c3', name: 'Combo Hamburguesa + Bebida', price: 4200, category: 'combos', description: 'Hamburguesa completa con papas fritas y gaseosa grande. ¡El favorito de la casa!', image: '/images/hamburguesa.jpg' },
+  
+  // Platos Típicos
+  { id: '1', name: 'Casado con Pollo', price: 4200, category: 'tipicos', description: 'Arroz blanco, frijoles negros molidos, ensalada fresca, plátano maduro frito y pechuga de pollo a la plancha.', image: '/images/casado-pollo.jpg', popular: true },
+  { id: '2', name: 'Casado con Carne', price: 4500, category: 'tipicos', description: 'Arroz blanco, frijoles negros molidos, ensalada fresca, plátano maduro frito y bistec de res jugoso.', image: '/images/casado-carne.jpg' },
+  { id: '3', name: 'Casado con Pescado', price: 4800, category: 'tipicos', description: 'Arroz blanco, frijoles negros molidos, ensalada fresca, plátano maduro frito y filete de pescado del día.', image: '/images/casado-pescado.jpg' },
+  { id: '4', name: 'Arroz con Pollo', price: 3900, category: 'especialidades', description: 'Arroz preparado con trocitos de pollo, zanahoria, vainicas, achiote y cilantro. Receta de la casa.', image: '/images/arroz-pollo.jpg' },
+  { id: '5', name: 'Chifrijo', price: 3500, category: 'especialidades', description: 'Chicharrón crujiente sobre frijoles, arroz, pico de gallo fresco, aguacate y tortillitas. ¡El favorito tico!', image: '/images/chifrijo.jpg', popular: true },
+  { id: '6', name: 'Hamburguesa Completa', price: 3500, category: 'rapidos', description: 'Carne de res a la parrilla, queso fundido, lechuga, tomate, cebolla y salsas. Incluye papas fritas.', image: '/images/hamburguesa.jpg' },
+  { id: '7', name: 'Papas Fritas', price: 2000, category: 'rapidos', description: 'Papas crujientes recién fritas, doraditas y saladitas. Porción generosa con salsa de tomate.', image: '/images/papas.jpg' },
+  { id: '8', name: 'Empanadas de Carne', price: 1500, category: 'antojitos', description: 'Tres empanadas caseras rellenas de carne molida sazonada, fritas al momento. Con salsa criolla.', image: '/images/empanadas.jpg' },
+  { id: '9', name: 'Batidos Naturales', price: 1800, category: 'bebidas', description: 'Batido de frutas frescas con leche o agua. Opciones: mora, fresa, papaya, piña, cas o mango.', image: '/images/batidos.jpg', popular: true },
+  { id: '10', name: 'Gaseosas', price: 1200, category: 'bebidas', description: 'Bebidas frías: Coca-Cola, Fanta Naranja, Sprite o Fresca. Servidas con hielo.', image: '/images/gaseosas.jpg' },
+]
+
+export const orderTypes = [
+  { id: 'recoger', name: 'Recoger', icon: '🏪' },
+  { id: 'entrega', name: 'Entrega', icon: '🛵' },
+  { id: 'sitio', name: 'Comer en sitio', icon: '🍽️' },
+]
+
+export function formatPrice(price: number): string {
+  return `₡${price.toLocaleString('es-CR')}`
+}
